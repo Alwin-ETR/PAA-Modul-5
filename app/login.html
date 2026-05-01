@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Perpustakaan Digital</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #0d0d0d 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek latar */
+body::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.15), transparent 60%);
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, rgba(220, 38, 38, 0.02) 0px, rgba(220, 38, 38, 0.02) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+}
+
+.card {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    width: 440px;
+    max-width: 100%;
+    padding: 45px 40px;
+    border-radius: 32px;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(220, 38, 38, 0.1), 0 0 20px rgba(220, 38, 38, 0.1);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(220, 38, 38, 0.6);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(220, 38, 38, 0.3), 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, #ffffff 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+h2::before {
+    content: '📚';
+    font-size: 32px;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #ef4444;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9ca3af;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1.5px solid #2a2a2a;
+    border-radius: 16px;
+    font-size: 15px;
+    color: #ffffff;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ef4444;
+    background: rgba(30, 30, 30, 0.95);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #4a4a4a;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.4);
+}
+
+button:active {
+    transform: translateY(0px);
+}
+
+#msg {
+    text-align: center;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 24px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #ef4444;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.register-link a:hover {
+    color: #f87171;
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.3), transparent);
+    margin: 24px 0 16px;
+}
+
+/* Loading state */
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Login Perpustakaan</h2>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>📧 EMAIL</label>
+            <input id="email" type="email" placeholder="Masukkan email" required autocomplete="email">
+        </div>
+
+        <div class="input-group">
+            <label>🔒 PASSWORD</label>
+            <input id="password" type="password" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="loginBtn">
+            <span>🔑</span> Masuk
+        </button>
+    </form>
+
+    <div id="msg"></div>
+
+    <div class="register-link">
+        Belum punya akun? <a href="register.html">Daftar Sekarang</a>
+    </div>
+</div>
+
+<script src="../services/authServices.js"></script>
+<script>
+// Cek jika sudah login
+if (isLoggedIn()) {
+    location.href = "index.html";
+}
+
+const form = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const msgDiv = document.getElementById("msg");
+
+form.addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        msgDiv.innerHTML = "<span style='color:#f87171'>❌ Email dan password harus diisi!</span>";
+        msgDiv.style.background = "rgba(220, 38, 38, 0.1)";
+        return;
+    }
+
+    // Disable button dan loading state
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<span class="loading-spinner"></span> Memproses...';
+    msgDiv.innerHTML = "<span style='color:#fbbf24'>⏳ Memeriksa akun...</span>";
+    msgDiv.style.background = "rgba(251, 191, 36, 0.1)";
+
+    const result = await login(email, password);
+
+    if (result.success) {
+        msgDiv.innerHTML = "<span style='color:#4ade80'>✅ Login berhasil! Mengalihkan...</span>";
+        msgDiv.style.background = "rgba(74, 222, 128, 0.1)";
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+    } else {
+        msgDiv.innerHTML = `<span style='color:#f87171'>❌ ${result.error}</span>`;
+        msgDiv.style.background = "rgba(220, 38, 38, 0.1)";
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<span>🔑</span> Masuk';
+    }
+});
+</script>
+
+</body>
+</html>
